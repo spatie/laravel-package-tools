@@ -16,6 +16,10 @@ trait ProcessMigrations
     {
         $this->existingAppMigrations = [];
 
+        if (! $this->app->runningInConsole() && ! $this->package->runsMigrations) {
+            return $this;
+        }
+
         if ($this->package->discoversMigrations) {
             $this->discoverPackageMigrations();
 
