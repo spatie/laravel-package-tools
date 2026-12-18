@@ -532,7 +532,7 @@ call, `hasInstallCommand` and configure it using a closure. Here's an example.
 ```php
 use Spatie\LaravelPackageTools\PackageServiceProvider;
 use Spatie\LaravelPackageTools\Package;
-use Spatie\LaravelPackageTools\Commands\Concerns;
+use Spatie\LaravelPackageTools\Commands\InstallCommand;
 
 class YourPackageServiceProvider extends PackageServiceProvider
 {
@@ -550,7 +550,7 @@ class YourPackageServiceProvider extends PackageServiceProvider
                     ->publishMigrations()
                     ->askToRunMigrations()
                     ->copyAndRegisterServiceProviderInApp()
-                    ->askToStarRepoOnGitHub('your-vendor/your-repo-name')
+                    ->askToStarRepoOnGitHub('your-vendor/your-repo-name');
             });
     }
 }
@@ -577,7 +577,7 @@ end when running `php artisan your-package-name:install`. You can use this to pe
 output.
 
 ```php
-use Spatie\LaravelPackageTools\Commands\Concerns;
+use Spatie\LaravelPackageTools\Commands\InstallCommand;
 
 public function configurePackage(Package $package): void
 {
@@ -591,12 +591,12 @@ public function configurePackage(Package $package): void
                 ->publishConfigFile()
                 ->publishAssets()
                 ->publishMigrations()
-               ->askToRunMigrations()
+                ->askToRunMigrations()
                 ->copyAndRegisterServiceProviderInApp()
                 ->askToStarRepoOnGitHub('your-vendor/your-repo-name')
                 ->endWith(function(InstallCommand $command) {
                     $command->info('Have a great day!');
-                })
+                });
         });
 }
 ```
